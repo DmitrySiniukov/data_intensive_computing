@@ -1,0 +1,77 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  capstone:
+    name: Capstone (sbt test)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Project
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "8"
+          cache: sbt
+      - uses: sbt/setup-sbt@v1
+      # Tracked sbt caches from 2018 must not influence the build.
+      - name: Remove tracked build outputs
+        run: rm -rf target project/target
+      - name: Compile and run ScalaTest suite
+        run: sbt -batch test
+
+  lab3:
+    name: Lab 3 ${{ matrix.component }} (sbt compile)
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        component: [generator, sparkstreaming]
+    defaults:
+      run:
+        working-directory: lab3/src/${{ matrix.component }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "8"
+          cache: sbt
+      - uses: sbt/setup-sbt@v1
+      - name: Compile (no test suites exist in this build)
+        run: sbt -batch compile
+
+  lab1:
+    name: Lab 1 Java (javac against Hadoop 2.9.0 / HBase 1.2.6)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "8"
+          cache: sbt
+      - uses: sbt/setup-sbt@v1
+      - name: Compile MapReduce sources
+        run: .github/scripts/compile-lab1.sh
+
+  structure:
+    name: Structural checks (notebook JSON, Markdown links)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      # Uses the runner's preinstalled Python 3 (standard library only).
+      - name: Parse notebooks and check relative links
+        run: python3 .github/scripts/check_structure.py

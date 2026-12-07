@@ -14,5 +14,5 @@ libraryDependencies += "edu.stanford.nlp" % "stanford-corenlp" % "3.5.2" artifac
 libraryDependencies += "org.scalatest" %% "scalatest" % "2.2.6" % "test"
 
 // For JSON parsing
-resolvers += "Typesafe Repo" at "http://repo.typesafe.com/typesafe/releases/"
+resolvers += "Typesafe Repo" at "https://repo.typesafe.com/typesafe/releases/"
 libraryDependencies +=  "com.typesafe.play" %% "play-json" % "2.3.0"

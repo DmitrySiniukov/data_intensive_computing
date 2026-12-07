@@ -10,3 +10,8 @@ Project/target
 Project/project/target
 Project/project/target/*
 Project/.ipynb_checkpoints
+
+# Build outputs from the lab builds
+lab1/src/*_classes/
+lab3/src/*/target/
+lab3/src/*/project/target/
