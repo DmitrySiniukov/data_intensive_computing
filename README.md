@@ -1,6 +1,6 @@
 # Data-Intensive Computing: Hadoop, Spark, Kafka and GraphX Labs with a Twitter Sentiment Capstone
 
-[![CI](https://github.com/DmitrySiniukov/data_intensive_computing/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/DmitrySiniukov/data_intensive_computing/actions/workflows/ci.yml?query=branch%3Amaster)
+[![CI](https://github.com/dsiniukov/data_intensive_computing/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/dsiniukov/data_intensive_computing/actions/workflows/ci.yml?query=branch%3Amaster)
 [![License: Apache-2.0 (scoped)](https://img.shields.io/badge/license-Apache--2.0%20(scoped)-blue)](#license)
 ![Scala 2.11.8](https://img.shields.io/badge/Scala-2.11.8-DC322F)
 ![Apache Spark 2.2.1](https://img.shields.io/badge/Apache%20Spark-2.2.1-E25A1C)
